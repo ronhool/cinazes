@@ -1,0 +1,13 @@
+{
+  "name": "cinazes-contact-bot",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cinazes-contact",
+      "database_id": "c4e7dcee-62b7-4227-8edf-9d1c0994d4ea"
+    }
+  ]
+}

@@ -49,7 +49,13 @@ function runClean() {
 
 async function copyOutput() {
   if (!output.value) return;
-  await navigator.clipboard.writeText(output.value);
+  try {
+    await navigator.clipboard.writeText(output.value);
+  } catch {
+    output.focus();
+    output.select();
+    return;
+  }
   copyBtn.classList.add("tp-box-action--done");
   window.setTimeout(() => copyBtn.classList.remove("tp-box-action--done"), 1400);
 }
@@ -95,5 +101,16 @@ aggressiveBtn.addEventListener("click", () => toggleOption(aggressiveBtn, "aggre
 
 tabTool.addEventListener("click", () => switchTab("tool"));
 tabAbout.addEventListener("click", () => switchTab("about"));
+
+for (const tab of [tabTool, tabAbout]) {
+  tab.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const target = event.key === "Home" || (event.key !== "End" && tab === tabAbout)
+      ? tabTool : tabAbout;
+    switchTab(target === tabTool ? "tool" : "about");
+    target.focus();
+  });
+}
 
 runClean();

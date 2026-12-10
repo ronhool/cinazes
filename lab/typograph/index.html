@@ -11,9 +11,9 @@
     <link rel="icon" href="../../assets/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="../../assets/favicon.png" />
     <link rel="preload" href="../../assets/DK-Form.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-n-breakpoint" />
+    <link rel="stylesheet" href="../../styles.css?v=20261210-audit" />
     <link rel="stylesheet" href="./typograph.css?v=20260518b" />
-    <script defer src="../../site-header.js?v=20261210-archive-links"></script>
+    <script defer src="../../site-header.js?v=20261210-audit"></script>
   </head>
   <body class="page-sticky-foot typograph-page">
     <a class="skip" href="#typograph-app">Перейти к содержанию</a>
@@ -109,7 +109,7 @@
                 <span aria-hidden="true">×</span>
               </button>
               <textarea
-                id="typograph-input"
+                id="typograph-input" aria-label="Исходный текст"
                 class="tp-textarea"
                 spellcheck="false"
                 placeholder="Вставьте текст из PDF, Figma, Word, Telegram, OCR…"
@@ -124,7 +124,7 @@
                 </svg>
               </button>
               <textarea
-                id="typograph-output"
+                id="typograph-output" aria-label="Результат"
                 class="tp-textarea tp-textarea--output"
                 readonly
                 spellcheck="false"
@@ -181,6 +181,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./main.js"></script>
+    <script type="module" src="./main.js?v=20261210-audit"></script>
   </body>
 </html>
