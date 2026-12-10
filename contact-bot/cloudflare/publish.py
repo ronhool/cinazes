@@ -68,6 +68,7 @@ def main():
         if config['d1_databases'][0]['database_id'] == 'REPLACE_WITH_DATABASE_ID':
             raise SystemExit('Укажите ID действующей базы D1 перед обновлением.')
         if '--finish' not in sys.argv:
+            run('d1', 'execute', 'cinazes-contact', '--remote', '--file=schema.sql')
             run('deploy')
             wait_for_worker(worker_url)
         print('Действующий webhook и секрет сохранены.')

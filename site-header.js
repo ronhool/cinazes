@@ -65,7 +65,9 @@ function setupMobileMenu(menu) {
   if (!toggle || !panel) return;
 
   function setMenuOpen(isOpen) {
+    const restoreFocus = !isOpen && panel.contains(document.activeElement);
     menu.classList.toggle("is-mobile-open", isOpen);
+    if (restoreFocus) toggle.focus();
     toggle.setAttribute("aria-expanded", String(isOpen));
   }
 
@@ -227,3 +229,20 @@ new MutationObserver(records => {
     }
   }
 }).observe(document.body, {childList: true, subtree: true});
+
+for (const image of document.querySelectorAll("img[data-motion-src]")) {
+  const poster = image.getAttribute("src");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Запустить анимацию";
+  button.addEventListener("click", () => {
+    const playing = image.getAttribute("src") === image.dataset.motionSrc;
+    image.src = playing ? poster : image.dataset.motionSrc;
+    button.textContent = playing ? "Запустить анимацию" : "Остановить анимацию";
+  });
+  const container = image.closest("figure");
+  if (container) {
+    container.classList.add("case-motion");
+    image.after(button);
+  }
+}

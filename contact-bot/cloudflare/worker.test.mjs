@@ -99,3 +99,20 @@ test('a message arriving during delivery stays in the draft and can be sent next
   assert.equal(calls.filter(([method]) => method === 'copyMessage').length, 2);
   assert.equal(db.prepare('SELECT count(*) AS n FROM drafts').get().n, 0);
 });
+
+test('draft cap preserves queued messages and allows submission', async t => {
+  const {receive, calls, db} = fixture(t);
+  for (let i = 0; i < 21; i++) await receive(`Сообщение ${i}`);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM drafts').get().n, 20);
+  assert.match(calls.at(-1)[1].text, /уже 20/);
+  await receive('Отправить');
+  assert.equal(calls.filter(([method]) => method === 'copyMessage').length, 20);
+});
+
+test('rate limit stops excessive replies', async t => {
+  const {receive, calls} = fixture(t);
+  for (let i = 0; i < 30; i++) await receive('/start');
+  const before = calls.length;
+  await receive('/start');
+  assert.equal(calls.length, before);
+});

@@ -11,9 +11,16 @@
     <link rel="icon" href="../../assets/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="../../assets/favicon.png" />
     <link rel="preload" href="../../assets/DK-Form.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-link-arrows" />
+    <link rel="stylesheet" href="../../styles.css?v=20261210-site-checks" />
     <link rel="stylesheet" href="../typograph/typograph.css?v=20260518b" />
-    <script defer src="../../site-header.js?v=20261210-link-arrows"></script>
+    <script defer src="../../site-header.js?v=20261210-site-checks"></script>
+    <link rel="canonical" href="https://cinazes.ru/lab/layout-fixer/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cinazes.ru/lab/layout-fixer/" />
+    <meta property="og:title" content="Исправление раскладки — восстановление текста" />
+    <meta property="og:description" content="Инструмент для исправления текста, набранного не в той раскладке клавиатуры." />
+    <meta property="og:image" content="https://cinazes.ru/assets/portrait.png" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="page-sticky-foot typograph-page">
     <a class="skip" href="#layout-fix-app">Перейти к содержанию</a>
@@ -124,7 +131,7 @@
                 <span aria-hidden="true">×</span>
               </button>
               <textarea
-                id="layout-fix-input"
+                id="layout-fix-input" aria-label="Исходный текст"
                 class="tp-textarea"
                 spellcheck="false"
                 placeholder="Вставьте текст вроде ghbdtn, руддщ или длинный фрагмент с переносами строк"
@@ -139,7 +146,7 @@
                 </svg>
               </button>
               <textarea
-                id="layout-fix-output"
+                id="layout-fix-output" aria-label="Результат"
                 class="tp-textarea tp-textarea--output"
                 readonly
                 spellcheck="false"
@@ -192,6 +199,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./main.js"></script>
+    <script type="module" src="./main.js?v=20261210-audit"></script>
   </body>
 </html>

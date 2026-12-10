@@ -25,6 +25,15 @@ export async function handle(message, env, api) {
     await api('copyMessage', {chat_id: target.chat, from_chat_id: chat, message_id: message.message_id});
     return;
   }
+  const minute = Math.floor(Date.now() / 60000);
+  const allowance = await sql(`
+    INSERT INTO message_limits (chat, minute, count) VALUES (?, ?, 1)
+    ON CONFLICT(chat, minute) DO UPDATE SET count = count + 1
+    WHERE count < 30
+    RETURNING count
+  `, chat, minute).first();
+  if (!allowance) return;
+
   await sql('INSERT OR IGNORE INTO conversations (chat) VALUES (?)', chat).run();
   const state = await sql('SELECT phase, topic, header FROM conversations WHERE chat=?', chat).first();
   if (['/start', '/help'].includes(text.split(' ')[0])) {
@@ -85,7 +94,18 @@ export async function handle(message, env, api) {
     return;
   }
   const first = !await sql('SELECT 1 FROM drafts WHERE chat=?', chat).first();
-  await sql('INSERT OR IGNORE INTO drafts (chat, message) VALUES (?,?)', chat, message.message_id).run();
+  const stored = await sql(`
+    INSERT OR IGNORE INTO drafts (chat, message)
+    SELECT ?, ? WHERE (SELECT COUNT(*) FROM drafts WHERE chat=?) < 20
+    RETURNING message
+  `, chat, message.message_id, chat).first();
+  if (!stored) {
+    const existing = await sql('SELECT 1 FROM drafts WHERE chat=? AND message=?', chat, message.message_id).first();
+    if (!existing) await send(chat, 'В черновике уже 20 сообщений. Отправьте их, затем добавьте остальное.', {
+      reply_markup: keyboard(['Отправить']),
+    });
+    return;
+  }
   if (first) await tell('draft', ['Отправить']);
 }
 
@@ -93,12 +113,22 @@ export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
     if (path === '/health' && request.method === 'GET') return new Response('CINAZES bot');
+    if (path === '/ready' && request.method === 'GET') {
+      const headers = {'Cache-Control': 'no-store'};
+      try {
+        if (!env.BOT_TOKEN || !env.OWNER_CHAT_ID || !env.WEBHOOK_SECRET) throw new Error();
+        await env.DB.prepare('SELECT 1 FROM message_limits LIMIT 1').first();
+        return new Response('OK', {headers});
+      } catch {
+        return new Response('Unavailable', {status: 503, headers});
+      }
+    }
     if (path !== '/telegram' || request.method !== 'POST') return new Response('Not found', {status: 404});
     if (!env.WEBHOOK_SECRET || request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('Forbidden', {status: 403});
     if (!env.BOT_TOKEN || !env.OWNER_CHAT_ID || !env.DB) return new Response('Not configured', {status: 503});
     let update;
     try { update = await request.json(); } catch { return new Response('Bad request', {status: 400}); }
-    if (!Number.isSafeInteger(update.update_id)) return new Response('Bad update', {status: 400});
+    if (!Number.isSafeInteger(update?.update_id)) return new Response('Bad update', {status: 400});
     try {
       const seen = await env.DB.prepare('SELECT id FROM processed WHERE id = ?').bind(update.update_id).first();
       if (seen) return new Response('OK');
@@ -112,10 +142,11 @@ export default {
       };
       await handle(update.message, env, api);
       await env.DB.prepare('INSERT OR IGNORE INTO processed (id) VALUES (?)').bind(update.update_id).run();
+      await env.DB.prepare('DELETE FROM message_limits WHERE minute < ?').bind(Math.floor(Date.now() / 60000) - 60).run();
       await env.DB.prepare("DELETE FROM processed WHERE created < datetime('now', '-7 days')").run();
       return new Response('OK');
     } catch {
-      // Do not log request bodies, tokens, or Telegram URLs.
+      console.error(JSON.stringify({event: 'telegram_delivery_failed'}));
       return new Response('Delivery failed; retry', {status: 503});
     }
   }

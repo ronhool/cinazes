@@ -11,8 +11,15 @@
     <link rel="icon" href="../assets/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="../assets/favicon.png" />
     <link rel="preload" href="../assets/DK-Form.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="../styles.css?v=20261210-link-arrows" />
-    <script defer src="../site-header.js?v=20261210-link-arrows"></script>
+    <link rel="stylesheet" href="../styles.css?v=20261210-site-checks" />
+    <script defer src="../site-header.js?v=20261210-site-checks"></script>
+    <link rel="canonical" href="https://cinazes.ru/cases/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cinazes.ru/cases/" />
+    <meta property="og:title" content="Работы — CINAZES" />
+    <meta property="og:description" content="Работы CINAZES: айдентика, типографика, навигация и визуальные системы для цифровых продуктов, пространств и культурных институций." />
+    <meta property="og:image" content="https://cinazes.ru/assets/portrait.png" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="page-sticky-foot lab-page cases-page">
     <a class="skip" href="#works">Перейти к содержанию</a>
@@ -116,6 +123,12 @@
         </section>
       </div>
     </main>
+
+    <dialog class="case-preview-dialog" data-preview-dialog aria-labelledby="preview-title">
+      <form method="dialog"><button autofocus>Закрыть</button></form>
+      <h2 id="preview-title"></h2>
+      <img alt="" data-dialog-image />
+    </dialog>
 
     <footer id="contacts" class="foot">
       <div class="wrap-wide master-grid content-grid">
@@ -739,6 +752,9 @@
       const archiveToggle = document.querySelector("[data-archive-toggle]");
       const preview = document.querySelector("[data-cases-preview]");
       const previewImage = document.querySelector("[data-cases-preview-image]");
+      const previewDialog = document.querySelector("[data-preview-dialog]");
+      const dialogImage = previewDialog.querySelector("[data-dialog-image]");
+      previewDialog.addEventListener("close", () => dialogImage.removeAttribute("src"));
       const state = { filter: "Все", archiveMode: false };
 
       function makeCaseRow(item, index) {
@@ -816,6 +832,19 @@
         }
 
         if (isPreviewable) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "case-preview-button";
+          button.textContent = "Превью";
+          button.setAttribute("aria-label", `Превью: ${item.title}`);
+          button.addEventListener("click", () => {
+            hidePreview();
+            previewDialog.querySelector("h2").textContent = item.title;
+            dialogImage.alt = `Превью проекта «${item.title}»`;
+            dialogImage.src = item.preview;
+            previewDialog.showModal();
+          });
+          row.querySelector(".cases-row__status").append(" · ", button);
           row.addEventListener("mouseenter", (event) => {
             showPreview(item.preview);
             movePreview(event);

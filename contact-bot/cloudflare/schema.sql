@@ -3,3 +3,5 @@ CREATE TABLE IF NOT EXISTS topics (chat INTEGER PRIMARY KEY, topic TEXT NOT NULL
 CREATE TABLE IF NOT EXISTS processed (id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS conversations (chat INTEGER PRIMARY KEY, phase TEXT DEFAULT 'draft', topic TEXT DEFAULT 'Сообщение', header INTEGER);
 CREATE TABLE IF NOT EXISTS drafts (chat INTEGER, message INTEGER, copied INTEGER, PRIMARY KEY(chat, message));
+CREATE TABLE IF NOT EXISTS message_limits (chat INTEGER, minute INTEGER, count INTEGER NOT NULL, PRIMARY KEY(chat, minute));
+CREATE INDEX IF NOT EXISTS message_limits_minute ON message_limits(minute);
