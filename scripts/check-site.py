@@ -37,7 +37,7 @@ class References(HTMLParser):
 
 for name in set(files):
     path = root / name
-    if path.suffix == ".html":
+    if path.suffix == ".html" and not name.startswith("templates/"):
         parser = References()
         parser.page = path
         parser.feed(path.read_text())

@@ -1,0 +1,598 @@
+[
+  {
+    "year": "2026",
+    "title": "Sans Bullshit Sans CYR",
+    "category": [
+      "Шрифты",
+      "Прочее"
+    ],
+    "categoryLabel": "Шрифты / Спецпроект",
+    "status": "Смотреть ↗",
+    "href": "https://ronhool.github.io/SBS/",
+    "preview": "../public/cases/archive-preview/bullshit-sans.jpg"
+  },
+  {
+    "year": "2025",
+    "title": "Энергия Руки Вверх!",
+    "category": [
+      "Брендинг",
+      "Упаковка"
+    ],
+    "categoryLabel": "Брендинг / Упаковка",
+    "description": "Брендинг и упаковка энергетического напитка.",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2025",
+    "title": "VK Простор",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "description": "Event branding и арт-дирекшн проекта.",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2025",
+    "title": "ТРЦ «Город» Лефортово",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг / Брендбук",
+    "description": "Брендинг и гайдбук торгового центра.",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2025",
+    "title": "Salam Точка",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "description": "Айдентика и визуальная система бренда.",
+    "status": "NDA",
+    "href": ""
+  },
+  {
+    "year": "2025",
+    "title": "Flash Energy. Центральная Азия",
+    "category": [
+      "Упаковка"
+    ],
+    "categoryLabel": "Упаковка",
+    "description": "Дизайн упаковки энергетического напитка.",
+    "status": "NDA",
+    "href": ""
+  },
+  {
+    "year": "2024",
+    "title": "СберЗвук / Лауд",
+    "category": [
+      "Шрифты"
+    ],
+    "categoryLabel": "Шрифты",
+    "description": "Кастомный шрифт для Лауд / СберЗвук.",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2024",
+    "title": "GG Agency",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "description": "Разработка айдентики для агентства.",
+    "status": "NDA",
+    "href": ""
+  },
+  {
+    "year": "2024",
+    "title": "StarPower Lab",
+    "category": [
+      "Веб"
+    ],
+    "categoryLabel": "Веб",
+    "status": "Смотреть ↗",
+    "href": "https://starpowerlab.ru"
+  },
+  {
+    "year": "2024",
+    "title": "АО «Плутон»",
+    "category": [
+      "Навигация"
+    ],
+    "keepYear": true,
+    "categoryLabel": "Навигация",
+    "description": "Навигационная система предприятия.",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2023",
+    "title": "АО «Плутон»",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг / Брендбук",
+    "description": "Брендинг и брендбук проекта.",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2023",
+    "title": "Booost",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "status": "Смотреть ↗",
+    "href": "./booost/",
+    "preview": "../public/cases/booost/01.png"
+  },
+  {
+    "year": "2023",
+    "title": "StarPower Lab",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2023",
+    "title": "Joyos",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "description": "Айдентика для приложения повышения личной эффективности.",
+    "status": "Смотреть ↗",
+    "href": "./joyos/",
+    "preview": "../public/cases/joyos/01.png"
+  },
+  {
+    "year": "2023",
+    "title": "El Rey",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "description": "Редизайн логотипа для ателье детейлинга.",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2022",
+    "title": "Атлет Сити",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "description": "Редизайн логотипа для магазина спортивных товаров.",
+    "status": "Смотреть ↗",
+    "href": "./atlet-city/",
+    "preview": "../public/cases/atlet-city/01.png"
+  },
+  {
+    "year": "2021",
+    "title": "Год науки и технологий",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг / Брендбук",
+    "description": "Айдентика и брендбук проекта.",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2021",
+    "title": "Xiaomi",
+    "category": [
+      "Веб"
+    ],
+    "categoryLabel": "Веб",
+    "description": "Два промо-лендинга Xiaomi к 23 февраля и 8 марта.",
+    "status": "Архив",
+    "href": ""
+  },
+  {
+    "year": "2021",
+    "title": "СК ФСК",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "description": "Айдентика для девелопера.",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2021",
+    "title": "Академия долголетия",
+    "category": [
+      "Навигация"
+    ],
+    "categoryLabel": "Навигация",
+    "description": "Навигационная система для пансионата для пожилых людей.",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2021",
+    "title": "extravirgin",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Логотип",
+    "status": "Архив",
+    "href": ""
+  },
+  {
+    "year": "2021",
+    "title": "Zakermom",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "description": "Айдентика для сети автошкол.",
+    "status": "Смотреть ↗",
+    "href": "./zakermom/",
+    "preview": "../public/cases/zakermom/01.png"
+  },
+  {
+    "year": "2021",
+    "title": "Атол",
+    "category": [
+      "Брендинг"
+    ],
+    "keepYear": true,
+    "categoryLabel": "Логотип / Логобук",
+    "description": "Редизайн логотипа для лидера ритейл-автоматизации.",
+    "status": "Смотреть ↗",
+    "href": "./atol/",
+    "preview": "../public/cases/atol/preview.webp"
+  },
+  {
+    "year": "2021",
+    "title": "Атол",
+    "category": [
+      "Брендинг",
+      "Прочее"
+    ],
+    "keepYear": true,
+    "categoryLabel": "Брендинг",
+    "status": "Архив",
+    "href": ""
+  },
+  {
+    "year": "2021",
+    "title": "Terror Supboards",
+    "category": [
+      "Прочее"
+    ],
+    "categoryLabel": "Графика продукта",
+    "description": "Дизайн сапбордов для нового направления бренда.",
+    "status": "Смотреть ↗",
+    "href": "./terror-supboards/",
+    "preview": "../public/cases/terror-supboards/01.png"
+  },
+  {
+    "year": "2020",
+    "title": "FUMMO",
+    "category": [
+      "Брендинг",
+      "Упаковка"
+    ],
+    "categoryLabel": "Брендинг / Упаковка",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2020",
+    "title": "Terror",
+    "category": [
+      "Прочее"
+    ],
+    "categoryLabel": "Графика",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2020",
+    "title": "Prime",
+    "category": [
+      "Прочее"
+    ],
+    "categoryLabel": "Графика",
+    "status": "Скоро",
+    "href": ""
+  },
+  {
+    "year": "2020",
+    "title": "Ареон",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/archive-preview/areon.jpg"
+  },
+  {
+    "year": "2020",
+    "title": "Бюро тёти Моти",
+    "category": [
+      "Брендинг",
+      "Упаковка"
+    ],
+    "categoryLabel": "Брендинг / Упаковка",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/buro-teti-moti/01-system.png"
+  },
+  {
+    "year": "2019",
+    "title": "Dozzer",
+    "category": [
+      "Брендинг",
+      "Веб"
+    ],
+    "categoryLabel": "Брендинг / Веб",
+    "description": "Логотип, фирменный стиль и сайт бренда.",
+    "status": "Архив",
+    "href": ""
+  },
+  {
+    "year": "2019",
+    "title": "Исток",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Логотип",
+    "description": "Логотип и сайт-визитка.",
+    "status": "Архив",
+    "href": ""
+  },
+  {
+    "year": "2019",
+    "title": "FillerLab",
+    "category": [
+      "Брендинг",
+      "Веб"
+    ],
+    "categoryLabel": "Брендинг / Веб",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/filler-lab/00.png"
+  },
+  {
+    "year": "2019",
+    "title": "ВЛКЗ «Полимер»",
+    "category": [
+      "Брендинг",
+      "Веб"
+    ],
+    "categoryLabel": "Брендинг / Веб",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/polimer/01.png"
+  },
+  {
+    "year": "2018",
+    "title": "SV-Мебель",
+    "category": [
+      "Веб"
+    ],
+    "categoryLabel": "Веб",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/sv-mebel/00.png"
+  },
+  {
+    "year": "2019",
+    "title": "iccentr",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "description": "Айдентика для центра промышленной сертификации.",
+    "status": "Смотреть ↗",
+    "href": "./iccentr/",
+    "preview": "../public/cases/iccentr/01.jpg"
+  },
+  {
+    "year": "2019",
+    "title": "iccentr",
+    "category": [
+      "Веб"
+    ],
+    "categoryLabel": "Веб",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/iccentr-site/01.png"
+  },
+  {
+    "year": "2019",
+    "title": "Оконика",
+    "category": [
+      "Брендинг",
+      "Веб"
+    ],
+    "categoryLabel": "Брендинг / Веб",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/okonika/01.png"
+  },
+  {
+    "year": "2018",
+    "title": "SeoStimul",
+    "category": [
+      "Брендинг",
+      "Веб"
+    ],
+    "categoryLabel": "Брендинг / Веб",
+    "status": "Архив",
+    "href": ""
+  },
+  {
+    "year": "2018",
+    "title": "ФСК",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "description": "Редизайн логотипа и стиля для Федерации спортивного кикера.",
+    "status": "Смотреть ↗",
+    "href": "./fsk/",
+    "preview": "../public/cases/fsk/01.gif"
+  },
+  {
+    "year": "2018",
+    "title": "ТРЦ «Весенний»",
+    "category": [
+      "Веб"
+    ],
+    "categoryLabel": "Веб",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/trc-volgodonsk/00.png"
+  },
+  {
+    "year": "2018",
+    "title": "avtowestway",
+    "category": [
+      "Брендинг",
+      "Веб"
+    ],
+    "categoryLabel": "Брендинг / Веб",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/avtowestway/01.png"
+  },
+  {
+    "year": "2017",
+    "title": "Stellarr",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/archive-preview/stellarr.jpg"
+  },
+  {
+    "year": "2017",
+    "title": "hifiwire.net",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/archive-preview/hifiwire.jpg"
+  },
+  {
+    "year": "2016",
+    "title": "CUT&GO",
+    "category": [
+      "Брендинг",
+      "Веб"
+    ],
+    "categoryLabel": "Брендинг / Веб",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/archive-preview/cutgo.jpg"
+  },
+  {
+    "year": "2016",
+    "title": "Евродон",
+    "category": [
+      "Веб"
+    ],
+    "categoryLabel": "Веб",
+    "status": "Архив",
+    "href": ""
+  },
+  {
+    "year": "2016",
+    "title": "be happy",
+    "category": [
+      "Брендинг",
+      "Упаковка"
+    ],
+    "categoryLabel": "Брендинг / Упаковка",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/be-happy/01-intro.gif"
+  },
+  {
+    "year": "2016",
+    "title": "Первое транспортное телевидение",
+    "category": [
+      "Веб"
+    ],
+    "categoryLabel": "Веб",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/archive-preview/ptt.jpg"
+  },
+  {
+    "year": "2016",
+    "title": "RS Мебель",
+    "category": [
+      "Веб"
+    ],
+    "categoryLabel": "Веб",
+    "status": "Архив",
+    "href": ""
+  },
+  {
+    "year": "2015",
+    "title": "Окошкино",
+    "category": [
+      "Брендинг",
+      "Веб"
+    ],
+    "categoryLabel": "Брендинг / Веб",
+    "status": "Архив",
+    "href": ""
+  },
+  {
+    "year": "2015",
+    "title": "RabbitHead",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/archive-preview/rabbithead.jpg"
+  },
+  {
+    "year": "2015",
+    "title": "Vинил Project",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/archive-preview/vinil.jpg"
+  },
+  {
+    "year": "2015",
+    "title": "Агро-Дизель",
+    "category": [
+      "Брендинг"
+    ],
+    "categoryLabel": "Брендинг",
+    "status": "Архив",
+    "href": "",
+    "preview": "../public/cases/archive-preview/agrodiesel.jpg"
+  }
+]

@@ -1,0 +1,61 @@
+      <div class="wrap-wide master-grid head-shell" data-mobile-menu>
+        {{brand}}
+        <div class="head-nav">
+          <div class="nav-group nav-group--center" aria-label="Основная навигация">
+            <a href="{{root}}cases/">
+              работы
+            </a>
+            <a href="#" class="nav-link-placeholder" data-disabled-link aria-disabled="true">шрифты</a>
+            <div class="nav-item-lab" data-lab-menu>
+              <button type="button" class="nav-trigger" data-lab-trigger aria-expanded="false" aria-haspopup="true">
+                лаборатория
+                <span class="nav-caret" aria-hidden="true">+</span>
+              </button>
+              <div class="nav-dropdown" role="menu">
+                <a href="{{root}}lab/typograph/" role="menuitem">Типограф</a>
+                <a href="{{root}}lab/layout-fixer/" role="menuitem">Исправление раскладки</a>
+              </div>
+            </div>
+            <a href="{{root}}research/">исследования</a>
+          </div>
+          <div class="nav-group nav-group--right" aria-label="Вторичная навигация">
+            <a href="https://t.me/typefeed" target="_blank" rel="noopener noreferrer">журнал</a>
+            <a href="{{root}}about/">обо мне</a>
+            <a href="https://t.me/cinazes_contact_bot?start=website" target="_blank" rel="noopener noreferrer">связаться</a>
+          </div>
+          <div class="time-chip" data-moscow-time>москва --:--</div>
+        </div>
+        <div class="head-mobile-toggle">
+          <button type="button" class="mobile-menu-button" data-mobile-toggle aria-expanded="false" aria-controls="mobile-nav">
+            меню
+            <span class="mobile-menu-icon" aria-hidden="true"><span></span><span></span></span>
+          </button>
+        </div>
+        <div class="head-mobile-panel" id="mobile-nav" data-mobile-panel>
+          <div class="head-mobile-inner">
+            <div class="head-mobile-row">
+              <div class="head-mobile-nav">
+                <a href="{{root}}cases/">
+                  работы
+                </a>
+                <a href="#" class="nav-link-placeholder" data-disabled-link aria-disabled="true">шрифты</a>
+                <div class="mobile-lab" data-mobile-lab>
+                  <button type="button" class="mobile-lab-trigger" data-mobile-lab-trigger aria-expanded="false">
+                    лаборатория
+                    <span class="nav-caret" aria-hidden="true">+</span>
+                  </button>
+                  <div class="mobile-lab-links">
+                    <a href="{{root}}lab/typograph/">Типограф</a>
+                    <a href="{{root}}lab/layout-fixer/">Исправление раскладки</a>
+                  </div>
+                </div>
+                <a href="{{root}}research/">исследования</a>
+                <a href="https://t.me/typefeed" target="_blank" rel="noopener noreferrer">журнал</a>
+                <a href="{{root}}about/">обо мне</a>
+                <a href="https://t.me/cinazes_contact_bot?start=website" target="_blank" rel="noopener noreferrer">связаться</a>
+              </div>
+              <button type="button" class="mobile-menu-close" data-mobile-close>закрыть</button>
+            </div>
+          </div>
+        </div>
+      </div>

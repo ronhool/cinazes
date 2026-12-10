@@ -10,6 +10,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+      - run: python3 scripts/render-site.py --check
       - run: python3 scripts/check-site.py
       - run: python3 -m unittest discover -s contact-bot
       - run: python3 -m unittest discover -s contact-bot/cloudflare
