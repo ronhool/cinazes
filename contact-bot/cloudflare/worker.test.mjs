@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
-import worker, {handle} from './worker.mjs';
+import worker, {expireRecords, handle, maintain} from './worker.mjs';
 import COPY from '../scenario.json' with {type: 'json'};
 
 function fixture(t) {
@@ -115,4 +115,42 @@ test('rate limit stops excessive replies', async t => {
   const before = calls.length;
   await receive('/start');
   assert.equal(calls.length, before);
+});
+
+test('retention expires only due records and tracks existing records on migration', async t => {
+  const {db, env} = fixture(t);
+  db.exec(`
+    INSERT INTO drafts (chat, message) VALUES (2, 1), (2, 2);
+    INSERT INTO routes (message, chat) VALUES (100, 2), (101, 2);
+    UPDATE draft_expiry SET expires = 1 WHERE message = 1;
+    UPDATE route_expiry SET expires = 1 WHERE message = 100;
+    DELETE FROM draft_expiry WHERE message = 2;
+    DELETE FROM route_expiry WHERE message = 101;
+  `);
+  db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
+  const now = Math.floor(Date.now() / 1000);
+  assert.ok(db.prepare('SELECT expires FROM draft_expiry WHERE message = 2').get().expires >= now + 604799);
+  assert.ok(db.prepare('SELECT expires FROM route_expiry WHERE message = 101').get().expires >= now + 7775999);
+  await expireRecords(env.DB, now);
+  assert.deepEqual(db.prepare('SELECT message FROM drafts').all().map(row => row.message), [2]);
+  assert.deepEqual(db.prepare('SELECT message FROM routes').all().map(row => row.message), [101]);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM route_expiry').get().n, 1);
+});
+
+test('monitoring alerts only the configured chat when Telegram reports trouble', async t => {
+  const {env} = fixture(t);
+  const calls = [];
+  let pending = 0;
+  const transport = async (token, method, params) => {
+    calls.push({token, method, params});
+    return {url: 'https://worker.example/telegram', pending_update_count: pending};
+  };
+  const config = {...env, BOT_TOKEN: 'contact', ALERT_BOT_TOKEN: 'monitor', ALERT_CHAT_ID: '-1001'};
+  await maintain(config, 3600, transport);
+  assert.deepEqual(calls.map(call => call.method), ['getWebhookInfo']);
+  pending = 10;
+  await maintain(config, 4200, transport);
+  assert.equal(calls.at(-1).token, 'monitor');
+  assert.equal(calls.at(-1).params.chat_id, '-1001');
+  assert.match(calls.at(-1).params.text, /10 или больше/);
 });

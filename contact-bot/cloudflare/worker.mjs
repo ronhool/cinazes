@@ -109,7 +109,63 @@ export async function handle(message, env, api) {
   if (first) await tell('draft', ['Отправить']);
 }
 
+async function telegram(token, method, params = {}) {
+  const response = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(params),
+    signal: AbortSignal.timeout(20000),
+  });
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error('Telegram request failed');
+  return result.result;
+}
+
+export async function expireRecords(db, now) {
+  await db.batch([
+    db.prepare(`DELETE FROM drafts WHERE (chat, message) IN
+      (SELECT chat, message FROM draft_expiry WHERE expires <= ?)`).bind(now),
+    db.prepare(`DELETE FROM routes WHERE message IN
+      (SELECT message FROM route_expiry WHERE expires <= ?)`).bind(now),
+    db.prepare(`UPDATE conversations SET header = NULL WHERE phase = 'draft' AND header IS NOT NULL
+      AND NOT EXISTS (SELECT 1 FROM drafts WHERE drafts.chat = conversations.chat)`).bind(),
+  ]);
+}
+
+export async function maintain(env, now, callTelegram = telegram) {
+  let cleanupFailed = false;
+  try {
+    await expireRecords(env.DB, now);
+  } catch {
+    cleanupFailed = true;
+    console.error(JSON.stringify({event: 'contact_cleanup_failed'}));
+  }
+  if (!env.ALERT_CHAT_ID) return;
+
+  const issues = cleanupFailed ? ['Не удалось проверить и очистить базу заявок.'] : [];
+  try {
+    const info = await callTelegram(env.BOT_TOKEN, 'getWebhookInfo');
+    if (!info.url) issues.push('Webhook Telegram не подключён.');
+    if (info.last_error_date >= now - 600) issues.push('Telegram сообщил об ошибке доставки за последние 10 минут.');
+    if (info.pending_update_count >= 10) issues.push('В очереди Telegram 10 или больше обновлений.');
+  } catch {
+    issues.push('Не удалось получить состояние webhook.');
+  }
+  if (!issues.length) return;
+  try {
+    await callTelegram(env.ALERT_BOT_TOKEN || env.BOT_TOKEN, 'sendMessage', {
+      chat_id: env.ALERT_CHAT_ID,
+      text: ['CINAZES · проверка бота', ...issues].join('\n'),
+    });
+  } catch {
+    console.error(JSON.stringify({event: 'contact_alert_failed'}));
+  }
+}
+
 export default {
+  async scheduled(controller, env) {
+    await maintain(env, Math.floor(controller.scheduledTime / 1000));
+  },
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
     if (path === '/health' && request.method === 'GET') return new Response('CINAZES bot');
@@ -132,14 +188,7 @@ export default {
     try {
       const seen = await env.DB.prepare('SELECT id FROM processed WHERE id = ?').bind(update.update_id).first();
       if (seen) return new Response('OK');
-      const api = async (method, params) => {
-        const response = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
-          method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(params), signal: AbortSignal.timeout(20000)
-        });
-        const result = await response.json();
-        if (!response.ok || !result.ok) throw new Error('Telegram request failed');
-        return result.result;
-      };
+      const api = (method, params) => telegram(env.BOT_TOKEN, method, params);
       await handle(update.message, env, api);
       await env.DB.prepare('INSERT OR IGNORE INTO processed (id) VALUES (?)').bind(update.update_id).run();
       await env.DB.prepare('DELETE FROM message_limits WHERE minute < ?').bind(Math.floor(Date.now() / 60000) - 60).run();
