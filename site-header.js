@@ -207,7 +207,11 @@ function formatTextLink(link) {
   const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   path.setAttribute('d', 'M1 19 19 1M1 1h18v18');
   svg.append(path);
-  link.append(svg);
+  const icon = document.createElement('span');
+  icon.className = 'text-link__icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.append(svg);
+  link.append(icon);
   link.classList.add('text-link');
 }
 

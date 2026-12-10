@@ -1917,25 +1917,25 @@ a.text-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .home-actions{
   align-items:center;
 }
-main a.contact-cta.text-link{
-  display:inline-flex;
-  align-items:baseline;
-  gap:.28em;
-}
-.contact-cta__icon{
-  display:block;
-  flex:0 0 1ex;
+a.text-link .text-link__icon{
+  display:inline-block;
   width:1ex;
   height:1ex;
-  overflow:hidden;
+  margin-inline-start:.28em;
+  vertical-align:baseline;
+  overflow:clip;
 }
-a.contact-cta .text-link__arrow{
+a.text-link .text-link__icon .text-link__arrow{
   display:block;
   margin:0;
   padding:1px;
 }
+main a.text-link:hover,
+main a.text-link:focus-visible{
+  color:#ff2aa6;
+}
 @media (prefers-reduced-motion:no-preference){
-  .contact-cta:is(:hover,:focus-visible) .text-link__arrow{
+  a.text-link:is(:hover,:focus-visible) .text-link__icon .text-link__arrow{
     animation:contact-arrow-swap 450ms cubic-bezier(.65,0,.35,1);
   }
 }
