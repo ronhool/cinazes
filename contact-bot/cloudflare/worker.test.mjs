@@ -154,3 +154,15 @@ test('monitoring alerts only the configured chat when Telegram reports trouble',
   assert.equal(calls.at(-1).params.chat_id, '-1001');
   assert.match(calls.at(-1).params.text, /10 или больше/);
 });
+
+test('only the owner can request the group ID', async () => {
+  const calls = [];
+  const env = {OWNER_CHAT_ID: '1'};
+  const api = (...args) => calls.push(args);
+  const group = {chat: {id: -123456789, type: 'group'}, text: '/chatid@cinazes_contact_bot'};
+  await handle({...group, from: {id: 2}}, env, api);
+  await handle({...group, from: {id: 1}, text: 'тест'}, env, api);
+  assert.deepEqual(calls, []);
+  await handle({...group, from: {id: 1}}, env, api);
+  assert.deepEqual(calls, [['sendMessage', {chat_id: -123456789, text: 'ID группы: -123456789'}]]);
+});

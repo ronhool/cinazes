@@ -1,7 +1,16 @@
 import COPY from '../scenario.json' with {type: 'json'};
 
 export async function handle(message, env, api) {
-  if (!message || message.chat.type !== 'private') return;
+  if (!message?.chat) return;
+  if (message.chat.type !== 'private') {
+    const isGroup = ['group', 'supergroup'].includes(message.chat.type);
+    const isOwner = env.OWNER_CHAT_ID && String(message.from?.id) === String(env.OWNER_CHAT_ID);
+    const isCommand = /^\/chatid(?:@cinazes_contact_bot)?\s*$/i.test(message.text || '');
+    if (isGroup && isOwner && isCommand) {
+      await api('sendMessage', {chat_id: message.chat.id, text: `ID группы: ${message.chat.id}`});
+    }
+    return;
+  }
   const chat = message.chat.id;
   const text = message.text || '';
   const send = (id, value, extra = {}) => api('sendMessage', {chat_id: id, text: value, ...extra});
