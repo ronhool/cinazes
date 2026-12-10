@@ -1,1 +1,10 @@
 .DS_Store
+
+# Telegram contact bot: local secrets and routing state
+contact-bot/.token
+contact-bot/state.sqlite3*
+contact-bot/__pycache__/
+contact-bot/cloudflare/.wrangler/
+contact-bot/cloudflare/.dev.vars*
+contact-bot/cloudflare/node_modules/
+contact-bot/cloudflare/__pycache__/

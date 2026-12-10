@@ -175,3 +175,51 @@ for (const link of disabledNavLinks) {
     event.preventDefault();
   });
 }
+
+// One visual language for text links. Media and full preview rows keep their own layout.
+function formatTextLink(link) {
+  // Menus, header and footer retain their quiet navigation style.
+  if (!link.closest('main') || link.closest('nav, [role="navigation"], .head-nav, .head-mobile-nav, .cases-row')) return;
+  if (link.classList.contains('text-link')) return;
+  if (link.matches('.skip, .brand, [aria-disabled="true"], [data-disabled-link], .research-row, .tool-card')) return;
+  const href = link.getAttribute('href');
+  if (!href || href === '#') return;
+  link.querySelectorAll('.cases-icon, .cases-row__status-arrow').forEach(node => node.remove());
+  if (link.querySelector('img, picture, video, h1, h2, h3, p')) return;
+  if (!link.textContent.trim()) return;
+  const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    walker.currentNode.textContent = walker.currentNode.textContent.replace(/[←→↗↖↘↙]/g, '');
+  }
+  // Trim only the outer edges; preserve spacing between nested text spans.
+  const texts = [];
+  const trimmed = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+  while (trimmed.nextNode()) texts.push(trimmed.currentNode);
+  if (texts.length) {
+    texts[0].textContent = texts[0].textContent.trimStart();
+    texts[texts.length - 1].textContent = texts[texts.length - 1].textContent.trimEnd();
+  }
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.classList.add('text-link__arrow');
+  svg.setAttribute('viewBox', '0 0 20 20');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', 'M1 19 19 1M1 1h18v18');
+  svg.append(path);
+  link.append(svg);
+  link.classList.add('text-link');
+}
+
+function formatTextLinks(root) {
+  if (root instanceof HTMLAnchorElement) formatTextLink(root);
+  if (root.querySelectorAll) root.querySelectorAll('a[href]').forEach(formatTextLink);
+}
+formatTextLinks(document);
+new MutationObserver(records => {
+  for (const record of records) {
+    for (const node of record.addedNodes) {
+      if (node.nodeType === Node.ELEMENT_NODE) formatTextLinks(node);
+    }
+  }
+}).observe(document.body, {childList: true, subtree: true});

@@ -600,8 +600,9 @@ a:hover{
 }
 .cases-row{
   position:relative;
+  align-items:center;
   min-height:78px;
-  padding:18px 0 19px;
+  padding:18px 0;
   border-bottom:.5px solid rgba(11,11,12,.14);
   color:inherit;
   text-decoration:none;
@@ -714,19 +715,6 @@ a:hover{
 }
 .cases-row__project-link:hover{
   color:inherit;
-}
-.cases-row__status-arrow{
-  display:inline-block;
-  opacity:0;
-  transform:translateY(8px);
-  transition:opacity .22s ease, transform .22s ease;
-}
-.cases-row.is-viewable:hover .cases-row__status-arrow,
-.cases-row.is-viewable:focus-within .cases-row__status-arrow,
-.cases-row__status-link:hover .cases-row__status-arrow,
-.cases-row__status-link:focus-visible .cases-row__status-arrow{
-  opacity:1;
-  transform:translateY(0);
 }
 .cases-preview{
   position:fixed;
@@ -1809,3 +1797,120 @@ a:hover{
     line-height:1.22;
   }
 }
+
+/* Home copy: retain the existing type and grid with clear section spacing. */
+.home-copy > section + section,
+.home-copy > section + .smallp{margin-top:32px}
+.home-contact{text-decoration:underline;text-underline-offset:.18em}
+.home-contact:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* About reuses Letterletter's research hero, numbered issues and reading column. */
+.about-page .about-contact{
+  margin-top:var(--case-space-m);
+  font-size:clamp(26px,3vw,42px);
+  line-height:1.12;
+}
+.about-page .research-body a,
+.about-page .about-contact a{
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.16em;
+}
+.about-page .research-body a:focus-visible,
+.about-page .about-contact a:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+
+/* About opens with the statement itself, spanning the available hero width. */
+.about-page .research-hero h1.research-lead{
+  width:70%;
+  max-width:none;
+  margin:0;
+  font-size:clamp(23px,2.4vw,36px);
+  font-weight:400;
+  line-height:1.16;
+}
+
+@media (max-width:760px){
+  .about-page .research-hero h1.research-lead{width:100%}
+}
+
+/* Home: the original dense relationship between prose and sidebar. */
+.home-page{--home-body-size:21px}
+.home-page .below{margin-top:44px;gap:clamp(36px,4.8vw,70px)}
+.home-page .home-copy{max-width:none}
+.home-page .home-copy .smallp,
+.home-page .list-title,
+.home-page .ul,
+.home-page .ul li,
+.home-page .cases-link,
+.home-page .home-actions{font-size:var(--home-body-size);font-weight:400}
+.home-page .home-copy .smallp{line-height:1.34}
+.home-page .smallp + .smallp{margin-top:22px}
+.home-page .list-title{line-height:1.34;margin-bottom:12px}
+.home-page .ul,
+.home-page .ul li{line-height:1.34}
+.home-page .right{gap:30px}
+.home-page .home-actions{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:28px;line-height:1.34}
+.home-page .name{margin-bottom:16px}
+@media (max-width:760px){
+  .home-page{--home-body-size:18px}
+  .home-page .below{margin-top:28px;gap:36px}
+  .home-page .home-lead-break{display:none}
+}
+
+/* Shared text link: one underline and a lowercase-height north-east arrow. */
+a.text-link,
+a.text-link:hover,
+a.text-link:focus-visible{
+  display:inline;
+  /* The border is the sole underline, including on pages with older link rules. */
+  text-decoration:none !important;
+  border-bottom:1px solid currentColor;
+  padding-bottom:.06em;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+a.text-link .text-link__arrow{
+  display:inline-block;
+  width:1ex;
+  height:1ex;
+  margin-left:.2em;
+  vertical-align:baseline;
+  overflow:visible;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+main a.text-link{color:var(--fg)}
+main a.text-link:hover{color:var(--accent)}
+a.text-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* Shared navigation baseline for links, menu buttons, brand and clock. */
+.head-nav,.nav-group{align-items:baseline}
+.brand,.nav-group a,.nav-trigger,.time-chip,.mobile-menu-button{
+  font-size:14px;
+  line-height:1.2;
+  font-weight:400;
+}
+.nav-trigger,.time-chip{align-items:baseline}
+
+/* Archive rows use a single full-row hover, without link decorations. */
+.cases-row:hover,
+.cases-row:focus-within,
+.cases-row:hover > span,
+.cases-row:focus-within > span{color:var(--lab-accent)}
+.cases-row a,.cases-row a:hover{color:inherit;text-decoration:none;border:0}
+
+/* The wordmark's outer left N stem (SVG x=476.19 of 1586) follows the content axis. */
+@media (min-width:1025px){
+  .home-page .title{
+    margin-left:calc(var(--content-offset) - 33.027049180vw);
+    transform:none;
+  }
+}
+/* Brand participates in the same baseline group instead of absolute positioning. */
+.head-shell{align-items:first baseline}
+.head-shell > .brand{position:static;grid-column:1;grid-row:1;align-self:first baseline}
+.head-shell > .head-nav{grid-row:1;align-self:first baseline}
+.head-mobile-toggle{grid-row:1}
