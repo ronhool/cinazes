@@ -187,7 +187,7 @@ function formatTextLink(link) {
   if (link.classList.contains('text-link')) return;
   // Inline text links use the same underline treatment without a decorative
   // arrow. Directional arrows are reserved for explicit CTA markup.
-  if (link.matches('.about-contact a, .home-contact')) return;
+  if (link.matches('.about-contact a, .home-contact, .tp-back')) return;
   if (link.matches('.skip, .brand, [aria-disabled="true"], [data-disabled-link], .research-row, .tool-card')) return;
   const href = link.getAttribute('href');
   if (!href || href === '#') return;
