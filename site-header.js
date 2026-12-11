@@ -2,6 +2,8 @@ const timeNodes = document.querySelectorAll("[data-moscow-time]");
 const disabledNavLinks = document.querySelectorAll("[data-disabled-link]");
 const mobileMenus = document.querySelectorAll("[data-mobile-menu]");
 
+const englishPage = document.documentElement.lang === "en";
+
 function moscowTimeLabel() {
   const time = new Intl.DateTimeFormat("ru-RU", {
     timeZone: "Europe/Moscow",
@@ -10,7 +12,7 @@ function moscowTimeLabel() {
   }).format(new Date());
 
   const [hours = "--", minutes = "--"] = time.split(":");
-  return `москва ${hours}<span class="time-colon">:</span>${minutes}`;
+  return `${englishPage ? "moscow" : "москва"} ${hours}<span class="time-colon">:</span>${minutes}`;
 }
 
 function updateMoscowTime() {
@@ -234,11 +236,13 @@ for (const image of document.querySelectorAll("img[data-motion-src]")) {
   const poster = image.getAttribute("src");
   const button = document.createElement("button");
   button.type = "button";
-  button.textContent = "Запустить анимацию";
+  const playLabel = englishPage ? "Play animation" : "Запустить анимацию";
+  const stopLabel = englishPage ? "Stop animation" : "Остановить анимацию";
+  button.textContent = playLabel;
   button.addEventListener("click", () => {
     const playing = image.getAttribute("src") === image.dataset.motionSrc;
     image.src = playing ? poster : image.dataset.motionSrc;
-    button.textContent = playing ? "Запустить анимацию" : "Остановить анимацию";
+    button.textContent = playing ? playLabel : stopLabel;
   });
   const container = image.closest("figure");
   if (container) {
