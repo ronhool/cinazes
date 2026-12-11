@@ -1967,6 +1967,8 @@ main a.text-link:focus-visible{
   padding:.25em .5em;
   cursor:pointer;
 }
+/* Archive rows keep their status text without an extra preview button. */
+.case-preview-button{display:none !important}
 .case-motion button{margin-top:.5em}
 @media (prefers-reduced-motion:reduce){
   .cases-preview,.cases-row{transition:none}
