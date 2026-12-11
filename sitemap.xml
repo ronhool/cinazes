@@ -150,4 +150,49 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://cinazes.ru/en/about/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/cases/atlet-city/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/cases/atol/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/cases/booost/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/cases/fsk/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/cases/iccentr/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/cases/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/cases/joyos/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/cases/terror-supboards/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/cases/zakermom/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/lab/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/lab/typograph/</loc>
+  </url>
+  <url>
+    <loc>https://cinazes.ru/en/lab/layout-fixer/</loc>
+  </url>
 </urlset>

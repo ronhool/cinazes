@@ -3,8 +3,7 @@
   --fg:#0b0b0c;
   --muted:#717178;
   --line:rgba(11,11,12,.12);
-  --accent:#c51b79;
-  --lab-accent:#c51b79;
+  --accent:#ff2aa6;
   --hover-color-transition:color 420ms cubic-bezier(0.22, 1, 0.36, 1);
   --content-offset:clamp(300px, 31vw, 520px);
   --zone-gap: clamp(44px, 5vw, 88px);
@@ -38,6 +37,7 @@ body{
 }
 
 a{
+  text-transform:lowercase;
   color:inherit;
   text-decoration:none;
   transition:var(--hover-color-transition), opacity .14s ease, background-color .14s ease, border-color .14s ease;
@@ -568,7 +568,7 @@ a:hover{
 }
 .cases-filter__item:hover,
 .cases-filter__archive:hover{
-  color:var(--lab-accent);
+  color:var(--accent);
   border-color:currentColor;
 }
 .cases-filter__item.is-active,
@@ -631,7 +631,7 @@ a:hover{
 }
 .cases-row.is-viewable:hover,
 .cases-row.is-viewable:focus-within{
-  color:var(--lab-accent);
+  color:var(--accent);
 }
 .cases-row__year,
 .cases-row__category,
@@ -664,6 +664,10 @@ a:hover{
   gap:.25em;
   transition:var(--hover-color-transition);
 }
+.cases-row__project-link[href="https://ronhool.github.io/SBS/"]{
+  text-transform:none;
+}
+
 .cases-row__project-link{
   color:inherit;
   text-decoration:none;
@@ -707,7 +711,7 @@ a:hover{
 .cases-row.is-viewable:focus-within .cases-row__project,
 .cases-row.is-viewable:focus-within .cases-row__category,
 .cases-row.is-viewable:focus-within .cases-row__status{
-  color:var(--lab-accent);
+  color:var(--accent);
 }
 .cases-row__status-link:hover{
   color:inherit;
@@ -756,7 +760,7 @@ a:hover{
   color:var(--muted);
 }
 .case-back:hover{
-  color:var(--lab-accent);
+  color:var(--accent);
 }
 .case-hero{
   display:grid;
@@ -912,7 +916,7 @@ a:hover{
 .research-row:focus-visible .research-row__title,
 .research-row:focus-visible .research-row__theme,
 .research-row:focus-visible .research-row__format{
-  color:var(--lab-accent);
+  color:var(--accent);
 }
 .research-preview{
   position:fixed;
@@ -962,7 +966,7 @@ a:hover{
   color:var(--muted);
 }
 .research-back:hover{
-  color:var(--lab-accent);
+  color:var(--accent);
 }
 .research-hero{
   display:grid;
@@ -1894,11 +1898,11 @@ a.text-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 }
 .nav-trigger,.time-chip{align-items:baseline}
 
-/* Archive rows use a single full-row hover, without link decorations. */
-.cases-row:hover,
-.cases-row:focus-within,
-.cases-row:hover > span,
-.cases-row:focus-within > span{color:var(--lab-accent)}
+/* Only rows with a destination or preview respond to hover and focus. */
+.cases-row:is(.is-viewable,.is-previewable):is(:hover,:focus-within),
+.cases-row:is(.is-viewable,.is-previewable):is(:hover,:focus-within) > span{
+  color:var(--accent);
+}
 .cases-row a,.cases-row a:hover{color:inherit;text-decoration:none;border:0}
 
 /* The wordmark's outer left N stem (SVG x=476.19 of 1586) follows the content axis. */
@@ -1935,11 +1939,12 @@ main a.text-link:focus-visible{
   color:var(--accent);
 }
 @media (prefers-reduced-motion:no-preference){
-  a.text-link:is(:hover,:focus-visible) .text-link__icon .text-link__arrow{
-    animation:contact-arrow-swap 450ms cubic-bezier(.65,0,.35,1);
+  a.text-link:is(:hover,:focus-visible) .text-link__icon .text-link__arrow,
+  a.language-switch:is(:hover,:focus-visible) .language-switch__label{
+    animation:diagonal-swap 450ms cubic-bezier(.65,0,.35,1);
   }
 }
-@keyframes contact-arrow-swap{
+@keyframes diagonal-swap{
   0%,100%{transform:translate(0,0)}
   49.9%{transform:translate(150%,-150%)}
   50%{transform:translate(-150%,150%)}
@@ -1965,4 +1970,80 @@ main a.text-link:focus-visible{
 .case-motion button{margin-top:.5em}
 @media (prefers-reduced-motion:reduce){
   .cases-preview,.cases-row{transition:none}
+}
+
+a.language-switch{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  inline-size:28px;
+  block-size:28px;
+  flex:none;
+  overflow:clip;
+  border-radius:50%;
+  background-color:#000;
+  color:#fff;
+  text-decoration:none;
+  transition:background-color 180ms ease;
+}
+.nav-group--utility a.language-switch{
+  margin-block:calc((1.2em - 28px) / 2);
+}
+a.language-switch:is(:hover,:focus-visible){
+  background-color:var(--accent);
+  color:#fff;
+}
+a.language-switch:focus-visible{
+  outline:2px solid var(--fg);
+  outline-offset:3px;
+}
+@media (prefers-reduced-motion:reduce){
+  a.language-switch{transition:none}
+}
+.nav-group--utility{
+  justify-self:end;
+  flex-wrap:nowrap;
+  gap:12px;
+}
+.head-mobile-nav .language-switch{
+  inline-size:44px;
+  block-size:44px;
+  margin-block-start:16px;
+}
+.nav-locale{
+  text-transform:uppercase;
+  margin-inline-start:.3em;
+  position:relative;
+  top:-.45em;
+  font-size:60%;
+  line-height:0;
+  vertical-align:baseline;
+}
+.mobile-lab-trigger:has(.nav-locale){
+  align-items:baseline;
+}
+@media (min-width:1025px){
+  .head-nav:has(.language-switch){
+    --nav-item-gap:clamp(10px, calc(10px + (100vw - 1024px) * .07), 22px);
+    column-gap:min(clamp(24px, 3.2vw, 72px), calc(16px + (100vw - 1024px) * .14));
+  }
+  /* Match the Russian labels' left edges in both languages. */
+  .head-nav:has(.language-switch) :is(.nav-group--center,.nav-group--right){
+    display:grid;
+    justify-items:start;
+    white-space:nowrap;
+    column-gap:var(--nav-item-gap);
+  }
+  .head-nav:has(.language-switch) .nav-group--center{
+    grid-template-columns:47.03px 49.25px 98.59px 92px;
+  }
+  .head-nav:has(.language-switch) .nav-group--right{
+    --journal-extra:clamp(0px, calc((1180px - 100vw) * .045), 7px);
+    grid-template-columns:calc(48.45px + var(--journal-extra)) 50.72px 66px;
+    padding-right:calc(clamp(18px, 2.4vw, 48px) - var(--journal-extra));
+  }
+  .nav-group--utility .time-chip{
+    inline-size:90px;
+    font-variant-numeric:tabular-nums;
+  }
 }

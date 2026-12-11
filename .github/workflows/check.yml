@@ -19,7 +19,7 @@ jobs:
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           mkdir -p _site
-          git archive HEAD CNAME about assets cases fonts fonts-test index-v2.html index.html lab privacy public research robots.txt site-header.js sitemap.xml styles.css tools tools.html | tar -x -C _site
+          git archive HEAD CNAME about assets cases en fonts fonts-test index-v2.html index.html lab privacy public research robots.txt site-header.js sitemap.xml styles.css tools tools.html | tar -x -C _site
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:

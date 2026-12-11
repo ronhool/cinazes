@@ -11,9 +11,9 @@
     <link rel="icon" href="../../assets/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="../../assets/favicon.png" />
     <link rel="preload" href="../../assets/DK-Form.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-site-checks" />
+    <link rel="stylesheet" href="../../styles.css?v=20261211-nav-grid" />
     <link rel="stylesheet" href="../typograph/typograph.css?v=20260518b" />
-    <script defer src="../../site-header.js?v=20261210-site-checks"></script>
+    <script defer src="../../site-header.js?v=20261211-nav-utility"></script>
     <link rel="canonical" href="https://cinazes.ru/lab/layout-fixer/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cinazes.ru/lab/layout-fixer/" />
@@ -21,6 +21,8 @@
     <meta property="og:description" content="Инструмент для исправления текста, набранного не в той раскладке клавиатуры." />
     <meta property="og:image" content="https://cinazes.ru/assets/portrait.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" hreflang="ru" href="https://cinazes.ru/lab/layout-fixer/" />
+    <link rel="alternate" hreflang="en" href="https://cinazes.ru/en/lab/layout-fixer/" />
   </head>
   <body class="page-sticky-foot typograph-page">
     <a class="skip" href="#layout-fix-app">Перейти к содержанию</a>
@@ -51,7 +53,10 @@
             <a href="../../about/">обо мне</a>
             <a href="https://t.me/cinazes_contact_bot?start=website" target="_blank" rel="noopener noreferrer">связаться</a>
           </div>
-          <div class="time-chip" data-moscow-time>москва --:--</div>
+          <div class="nav-group nav-group--utility">
+            <a class="language-switch" href="/en/lab/layout-fixer/" lang="en" hreflang="en" aria-label="English version"><span class="language-switch__label">en</span></a>
+            <div class="time-chip" data-moscow-time>москва --:--</div>
+          </div>
         </div>
         <div class="head-mobile-toggle">
           <button type="button" class="mobile-menu-button" data-mobile-toggle aria-expanded="false" aria-controls="mobile-nav">
@@ -81,6 +86,7 @@
                 <a href="https://t.me/typefeed" target="_blank" rel="noopener noreferrer">журнал</a>
                 <a href="../../about/">обо мне</a>
                 <a href="https://t.me/cinazes_contact_bot?start=website" target="_blank" rel="noopener noreferrer">связаться</a>
+                <a class="language-switch" href="/en/lab/layout-fixer/" lang="en" hreflang="en" aria-label="English version"><span class="language-switch__label">en</span></a>
               </div>
               <button type="button" class="mobile-menu-close" data-mobile-close>закрыть</button>
             </div>
