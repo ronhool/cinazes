@@ -164,9 +164,31 @@ def research_mirror(source, text):
         return f'{attr}="{target}"'
 
     text = re.sub(r'(?<![\w-])(href|src|data-lightbox-src)="([^"]+)"', localize_link, text)
+    is_archive = source == Path('research/index.html')
     text = text.replace('<html lang="ru">', '<html lang="en">', 1)
-    text = text.replace('<title>', '<title lang="ru">', 1)
-    text = text.replace('<main ', '<main lang="ru" ', 1)
+    if is_archive:
+        replacements = {
+            '<title>Исследования — CINAZES</title>': '<title>Research — CINAZES</title>',
+            'content="Исследования — CINAZES"': 'content="Research — CINAZES"',
+            'content="Переводы классических и современных текстов о типографике."':
+                'content="Translations of classic and contemporary texts on typography."',
+            'https://cinazes.ru/research/': 'https://cinazes.ru/en/research/',
+            '<h1 id="research-title">Исследования.</h1>': '<h1 id="research-title">Research.</h1>',
+            'Переводы классических и современных текстов о типографике.':
+                'Translations of classic and contemporary texts on typography.',
+            '<span>Год</span>': '<span>Year</span>',
+            '<span>Публикация</span>': '<span>Publication</span>',
+            '<span>Тема</span>': '<span>Theme</span>',
+            '<span>Формат</span>': '<span>Format</span>',
+            'Ментальная концепция': 'Mental concept',
+            '>перевод</span>': '>translation</span>',
+        }
+        for original, translated in replacements.items():
+            text = text.replace(original, translated)
+        text = text.replace('<main ', '<main lang="en" ', 1)
+    else:
+        text = text.replace('<title>', '<title lang="ru">', 1)
+        text = text.replace('<main ', '<main lang="ru" ', 1)
     text = text.replace('<div class="research-lightbox"', '<div lang="ru" class="research-lightbox"', 1)
     return text.replace('>Перейти к содержанию</a>', '>Skip to content</a>', 1)
 
