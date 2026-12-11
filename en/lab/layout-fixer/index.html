@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keyboard layout fixer — CINAZES</title>
+    <meta
+      name="description"
+      content="Convert text typed with the wrong English or Russian keyboard layout."
+    />
+    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="preload" href="/assets/DK-Form.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=20261211-nav-grid" />
+    <link rel="stylesheet" href="/lab/typograph/typograph.css?v=20260518b" />
+    <script defer src="/site-header.js?v=20261211-nav-utility"></script>
+    <link rel="canonical" href="https://cinazes.ru/en/lab/layout-fixer/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cinazes.ru/en/lab/layout-fixer/" />
+    <meta property="og:title" content="Keyboard layout fixer — CINAZES" />
+    <meta property="og:description" content="Convert text typed with the wrong English or Russian keyboard layout." />
+    <meta property="og:image" content="https://cinazes.ru/assets/portrait.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" hreflang="ru" href="https://cinazes.ru/lab/layout-fixer/" />
+    <link rel="alternate" hreflang="en" href="https://cinazes.ru/en/lab/layout-fixer/" />
+  </head>
+  <body class="page-sticky-foot typograph-page">
+    <a class="skip" href="#layout-fix-app">Skip to content</a>
+
+    <header class="head head--compact">
+      <div class="wrap-wide master-grid head-shell" data-mobile-menu>
+        <a class="brand" href="/en/">cinazes</a>
+        <div class="head-nav">
+          <div class="nav-group nav-group--center" aria-label="Main navigation">
+            <a href="/en/cases/">
+              work
+            </a>
+            <a href="#" class="nav-link-placeholder" data-disabled-link aria-disabled="true">type</a>
+            <div class="nav-item-lab" data-lab-menu>
+              <button type="button" class="nav-trigger nav-active" data-lab-trigger aria-expanded="false" aria-haspopup="true">
+                lab
+                <span class="nav-caret" aria-hidden="true">+</span>
+              </button>
+              <div class="nav-dropdown" role="menu">
+                <a href="/en/lab/typograph/" role="menuitem">text cleaner</a>
+                <a href="/en/lab/layout-fixer/" role="menuitem">keyboard layout fixer</a>
+              </div>
+            </div>
+            <a href="/en/research/">research<sup class="nav-locale" lang="en" aria-label="in Russian">RU</sup></a>
+          </div>
+          <div class="nav-group nav-group--right" aria-label="Secondary navigation">
+            <a href="https://t.me/typefeed" target="_blank" rel="noopener noreferrer">journal<sup class="nav-locale" lang="en" aria-label="in Russian">RU</sup></a>
+            <a href="/en/about/">about</a>
+            <a href="https://t.me/cinazes_contact_bot?start=website" target="_blank" rel="noopener noreferrer">contact</a>
+          </div>
+          <div class="nav-group nav-group--utility">
+            <a class="language-switch" href="/lab/layout-fixer/" lang="ru" hreflang="ru" aria-label="Русская версия"><span class="language-switch__label">ru</span></a>
+            <div class="time-chip" data-moscow-time>moscow --:--</div>
+          </div>
+        </div>
+        <div class="head-mobile-toggle">
+          <button type="button" class="mobile-menu-button" data-mobile-toggle aria-expanded="false" aria-controls="mobile-nav">
+            menu
+            <span class="mobile-menu-icon" aria-hidden="true"><span></span><span></span></span>
+          </button>
+        </div>
+        <div class="head-mobile-panel" id="mobile-nav" data-mobile-panel>
+          <div class="head-mobile-inner">
+            <div class="head-mobile-row">
+              <div class="head-mobile-nav">
+                <a href="/en/cases/">
+                  work
+                </a>
+                <a href="#" class="nav-link-placeholder" data-disabled-link aria-disabled="true">type</a>
+                <div class="mobile-lab" data-mobile-lab>
+                  <button type="button" class="mobile-lab-trigger" data-mobile-lab-trigger aria-expanded="false">
+                    lab
+                    <span class="nav-caret" aria-hidden="true">+</span>
+                  </button>
+                  <div class="mobile-lab-links">
+                    <a href="/en/lab/typograph/">text cleaner</a>
+                    <a href="/en/lab/layout-fixer/">keyboard layout fixer</a>
+                  </div>
+                </div>
+                <a href="/en/research/">research<sup class="nav-locale" lang="en" aria-label="in Russian">RU</sup></a>
+                <a href="https://t.me/typefeed" target="_blank" rel="noopener noreferrer">journal<sup class="nav-locale" lang="en" aria-label="in Russian">RU</sup></a>
+                <a href="/en/about/">about</a>
+                <a href="https://t.me/cinazes_contact_bot?start=website" target="_blank" rel="noopener noreferrer">contact</a>
+                <a class="language-switch" href="/lab/layout-fixer/" lang="ru" hreflang="ru" aria-label="Русская версия"><span class="language-switch__label">ru</span></a>
+              </div>
+              <button type="button" class="mobile-menu-close" data-mobile-close>close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="tp-main" id="layout-fix-app">
+      <div class="tp-wrap">
+        <h1 class="tp-title">Keyboard layout fixer</h1>
+        <p class="tp-lead">Recover text typed with the wrong keyboard layout.</p>
+
+        <div class="tp-tabs" role="tablist" aria-label="Sections">
+          <button
+            type="button"
+            class="tp-tab tp-tab--active"
+            role="tab"
+            id="tab-tool"
+            aria-selected="true"
+            aria-controls="panel-tool"
+          >
+            Keyboard layout fixer
+          </button>
+          <button
+            type="button"
+            class="tp-tab"
+            role="tab"
+            id="tab-about"
+            aria-selected="false"
+            aria-controls="panel-about"
+            tabindex="-1"
+          >
+            About
+          </button>
+        </div>
+
+        <div class="tp-panel" id="panel-tool" role="tabpanel" aria-labelledby="tab-tool">
+          <div class="tp-boxes">
+            <div class="tp-box">
+              <button type="button" class="tp-box-action" id="layout-fix-clear-input" aria-label="Clear input">
+                <span aria-hidden="true">×</span>
+              </button>
+              <textarea
+                id="layout-fix-input" aria-label="Source text"
+                class="tp-textarea"
+                spellcheck="false"
+                placeholder="Paste text such as ghbdtn or руддщ, or a longer passage with line breaks"
+              ></textarea>
+            </div>
+
+            <div class="tp-box">
+              <button type="button" class="tp-box-action" id="layout-fix-copy" aria-label="Copy result">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="5" y="5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2" />
+                  <rect x="3" y="3" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+              </button>
+              <textarea
+                id="layout-fix-output" aria-label="Result"
+                class="tp-textarea tp-textarea--output"
+                readonly
+                spellcheck="false"
+                placeholder="The result will appear here"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="tp-action-bar" role="toolbar" aria-label="Modes">
+            <button type="button" class="tp-action tp-action--active" id="layout-fix-mode-auto">auto</button>
+            <button type="button" class="tp-action" id="layout-fix-mode-en-ru">en → ru</button>
+            <button type="button" class="tp-action" id="layout-fix-mode-ru-en">ru → en</button>
+          </div>
+
+          <div class="tp-stats" aria-live="polite">
+            <span><strong id="stat-converted">0</strong> characters converted</span>
+            <span>mode: <strong id="stat-mode">auto</strong></span>
+            <span>direction: <strong id="stat-direction">en → ru</strong></span>
+          </div>
+        </div>
+
+        <div class="tp-panel tp-panel--hidden" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+          <div class="tp-about">
+            <p>Keyboard layout fixer converts text between English and Russian keyboard layouts. For example, <code>ghbdtn</code> becomes <span lang="ru">привет</span>, and <code lang="ru">руддщ</code> becomes <code>hello</code>.</p>
+            <p>Automatic mode chooses a direction for each line. You can also choose a direction manually. Capital letters and line breaks are preserved.</p>
+            <p>
+              <a href="/en/lab/">← lab</a>
+            </p>
+          </div>
+        </div>
+
+        <a class="tp-back" href="/en/lab/">← lab</a>
+      </div>
+    </main>
+
+    <footer class="foot foot--compact">
+      <div class="wrap-wide master-grid content-grid">
+        <p class="site-copy">© CINAZES. All rights reserved · <a href="/en/privacy/">privacy</a> · <span data-year-range>2015–2026</span></p>
+      </div>
+    </footer>
+
+    <script type="module" src="/lab/layout-fixer/main.js?v=20261210-audit"></script>
+  </body>
+</html>

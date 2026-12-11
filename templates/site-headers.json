@@ -1,0 +1,33 @@
+{
+  "headers": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Strict-Transport-Security": "max-age=300"
+  },
+  "csp": [
+    "default-src 'self'",
+    "base-uri 'none'",
+    "object-src 'none'",
+    "form-action 'none'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "connect-src 'self'",
+    "frame-src 'none'",
+    "media-src 'self'"
+  ],
+  "script_sha256": [
+    "8Gz8FnIUVni3Oo7k4IAlzV7tQLdkZTqdCbaWEj8WCmY=",
+    "NUTbe0uG8sHJ/8a8KOA5TeQ1suV6nL57+34MQS+RJNU=",
+    "h6IhsKNk1oJw1aoKHNDmKN/PbCTn2TlFp4lr0Bz1VJ8=",
+    "Pm926visoOy+JNFwCw+2U4m6gUHl4cccQszIJwF/m0U=",
+    "VHBj7yMxAK/Mq0NOfNlPwm7UymFB9vgktehIDskhqB8=",
+    "DnUORhHEsfdzLl7PZvTwPCIsMMrCoRuqAWs901Nk6IY=",
+    "FG+JWUN+Su6+TO8qRqYZrvSEZQYP4PlT9U2NSfsJbhw=",
+    "66kp4KE3MIF8x5WJ+tNJ7NSb9tOuYMGchset+kDVrtA=",
+    "NbUQMsklNxuCwd+n7/IvIm5nD3Bh/cNOBlXTo8NNttg=",
+    "W/Q126bdWP1sbO6lS6I23e1YBmiRFjcmwOhEK+BAl5c="
+  ]
+}

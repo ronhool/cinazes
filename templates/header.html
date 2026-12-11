@@ -23,7 +23,10 @@
             <a href="{{root}}about/">обо мне</a>
             <a href="https://t.me/cinazes_contact_bot?start=website" target="_blank" rel="noopener noreferrer">связаться</a>
           </div>
-          <div class="time-chip" data-moscow-time>москва --:--</div>
+          <div class="nav-group nav-group--utility">
+            {{language_switch}}
+            <div class="time-chip" data-moscow-time>москва --:--</div>
+          </div>
         </div>
         <div class="head-mobile-toggle">
           <button type="button" class="mobile-menu-button" data-mobile-toggle aria-expanded="false" aria-controls="mobile-nav">
@@ -53,6 +56,7 @@
                 <a href="https://t.me/typefeed" target="_blank" rel="noopener noreferrer">журнал</a>
                 <a href="{{root}}about/">обо мне</a>
                 <a href="https://t.me/cinazes_contact_bot?start=website" target="_blank" rel="noopener noreferrer">связаться</a>
+                {{language_switch}}
               </div>
               <button type="button" class="mobile-menu-close" data-mobile-close>закрыть</button>
             </div>

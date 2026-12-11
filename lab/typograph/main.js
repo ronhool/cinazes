@@ -1,5 +1,5 @@
 import { cleanText } from "./lib/cleaner.js";
-import { scriptLabel } from "./lib/detect.js";
+import { scriptLabel } from "./lib/detect.js?v=20261211-en";
 
 const input = document.getElementById("typograph-input");
 const output = document.getElementById("typograph-output");
@@ -38,7 +38,7 @@ function updateStats({ stats, script }) {
   statInvisible.textContent = String(stats.invisibleRemoved);
   statCharacters.textContent = String(stats.charactersFixed);
   statArtifacts.textContent = String(stats.artifactsRemoved);
-  statScript.textContent = scriptLabel(script);
+  statScript.textContent = scriptLabel(script, document.documentElement.lang);
 }
 
 function runClean() {
