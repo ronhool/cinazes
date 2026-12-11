@@ -22,7 +22,7 @@
 
 .tp-main {
   flex: 1;
-  padding: 58px 0 76px;
+  padding: 52px 0 76px;
 }
 
 .tp-wrap {
@@ -42,7 +42,7 @@
 
 .tp-title {
   margin: 0;
-  max-width: 980px;
+  max-width: 920px;
   font-size: 64px;
   font-weight: 500;
   line-height: 1;
@@ -51,7 +51,7 @@
 
 .tp-lead {
   margin: 12px 0 0;
-  max-width: 760px;
+  max-width: 700px;
   font-size: 22px;
   line-height: 1.26;
   color: var(--fg);
@@ -289,17 +289,17 @@
 
 @media (max-width: 720px) {
   .tp-main {
-    padding: 36px 0 58px;
+    padding: 48px 0 58px;
   }
 
   .tp-title {
-    font-size: 46px;
+    font-size: 40px;
   }
 
   .tp-lead {
     margin-top: 10px;
-    font-size: 21px;
-    line-height: 1.25;
+    font-size: 18px;
+    line-height: 1.28;
   }
 
   .tp-tabs {
