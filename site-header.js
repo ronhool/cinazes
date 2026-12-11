@@ -185,6 +185,9 @@ function formatTextLink(link) {
   // Menus, header and footer retain their quiet navigation style.
   if (!link.closest('main') || link.closest('nav, [role="navigation"], .head-nav, .head-mobile-nav, .cases-row')) return;
   if (link.classList.contains('text-link')) return;
+  // Inline prose links stay typographic; directional arrows are reserved for
+  // calls to action and navigation controls.
+  if (link.matches('.typefeed-link, [data-no-link-arrow]')) return;
   if (link.matches('.skip, .brand, [aria-disabled="true"], [data-disabled-link], .research-row, .tool-card')) return;
   const href = link.getAttribute('href');
   if (!href || href === '#') return;
