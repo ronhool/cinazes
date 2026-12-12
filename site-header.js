@@ -185,9 +185,9 @@ function formatTextLink(link) {
   // Menus, header and footer retain their quiet navigation style.
   if (!link.closest('main') || link.closest('nav, [role="navigation"], .head-nav, .head-mobile-nav, .cases-row')) return;
   if (link.classList.contains('text-link')) return;
-  // Inline text links use the same underline treatment without a decorative
-  // arrow. Directional arrows are reserved for explicit CTA markup.
-  if (link.matches('.about-contact a, .home-contact, .tp-back')) return;
+  // Inline prose links stay typographic; directional arrows are reserved for
+  // calls to action and navigation controls.
+  if (link.matches('.typefeed-link, [data-no-link-arrow], .about-contact a, .home-contact, .tp-back')) return;
   if (link.matches('.skip, .brand, [aria-disabled="true"], [data-disabled-link], .research-row, .tool-card')) return;
   const href = link.getAttribute('href');
   if (!href || href === '#') return;
@@ -206,6 +206,19 @@ function formatTextLink(link) {
     texts[0].textContent = texts[0].textContent.trimStart();
     texts[texts.length - 1].textContent = texts[texts.length - 1].textContent.trimEnd();
   }
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.classList.add('text-link__arrow');
+  svg.setAttribute('viewBox', '0 0 20 20');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', 'M1 19 19 1M1 1h18v18');
+  svg.append(path);
+  const icon = document.createElement('span');
+  icon.className = 'text-link__icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.append(svg);
+  link.append(icon);
   link.classList.add('text-link');
 }
 
